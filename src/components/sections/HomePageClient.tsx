@@ -5,20 +5,18 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  BookOpen,
   Building2,
   Compass,
   Droplets,
-  FileCheck,
   Globe,
   Leaf,
-  MessageSquareWarning,
   Sun,
   Trees,
   Users,
 } from "lucide-react";
 import { usePortal } from "@/lib/context/portal-context";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { QuickAccessSection } from "@/components/sections/QuickAccessSection";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { UniversalSearchBar } from "@/components/interactive/UniversalSearchBar";
 import { GovernmentStructureExplorer } from "@/components/interactive/GovernmentStructureExplorer";
@@ -26,11 +24,9 @@ import { InteractiveIndiaMap } from "@/components/interactive/InteractiveIndiaMa
 import { EconomyCharts } from "@/components/interactive/EconomyCharts";
 import {
   InformationCard,
-  NavigationCard,
   NewsListItem,
   StatisticBlock,
 } from "@/components/ui/editorial-cards";
-import { QUICK_ACCESS_ITEMS } from "@/data/government";
 import { NATIONAL_INDICATORS } from "@/data/indicators";
 import { NEWS_ITEMS } from "@/data/news";
 import {
@@ -39,15 +35,6 @@ import {
   GLOBAL_ENGAGEMENTS,
   SCIENCE_PILLARS,
 } from "@/data/culture-and-global";
-
-const QUICK_ICONS = {
-  FileCheck,
-  Users,
-  Building2,
-  MessageSquareWarning,
-  Globe,
-  BookOpen,
-};
 
 const AT_A_GLANCE = [
   {
@@ -163,34 +150,8 @@ export function HomePageClient() {
         </div>
       </section>
 
-      {/* SECTION 3 — Quick Government & Citizen Access */}
-      <section
-        aria-labelledby="quick-access-heading"
-        className="bd-section bg-white border-b border-[#E5E7EB]"
-      >
-        <div className="bd-container">
-          <SectionHeader
-            eyebrow="Citizen Gateway"
-            title={t.sections.quickAccess}
-            description="Direct pathways to verified government schemes, citizen services, ministerial directories, and official publications."
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2">
-            {QUICK_ACCESS_ITEMS.map((item) => {
-              const Icon = QUICK_ICONS[item.iconName];
-              return (
-                <NavigationCard
-                  key={item.id}
-                  icon={Icon}
-                  title={item.title}
-                  description={item.description}
-                  href={item.href}
-                />
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* SECTION 3 — Citizen Gateway */}
+      <QuickAccessSection />
 
       {/* SECTION 4 — Discover India ("One Nation. Many Stories.") */}
       <section aria-labelledby="about-india-heading" className="bd-section bg-[#F5F5F7]">
