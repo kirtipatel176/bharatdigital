@@ -18,9 +18,9 @@ import { usePortal } from "@/lib/context/portal-context";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { QuickAccessSection } from "@/components/sections/QuickAccessSection";
 import { DiscoverIndiaSection } from "@/components/sections/DiscoverIndiaSection";
+import { ConstitutionalFrameworkSection } from "@/components/sections/ConstitutionalFrameworkSection";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { UniversalSearchBar } from "@/components/interactive/UniversalSearchBar";
-import { GovernmentStructureExplorer } from "@/components/interactive/GovernmentStructureExplorer";
 import { InteractiveIndiaMap } from "@/components/interactive/InteractiveIndiaMap";
 import { EconomyCharts } from "@/components/interactive/EconomyCharts";
 import {
@@ -158,32 +158,7 @@ export function HomePageClient() {
       <DiscoverIndiaSection />
 
       {/* SECTION 5 — Constitution and Democracy ("Built on the Values of a Republic.") */}
-      <section
-        aria-labelledby="government-heading"
-        className="bd-section bg-white border-b border-[#E5E7EB]"
-      >
-        <div className="bd-container">
-          <SectionHeader
-            eyebrow="Constitutional Framework"
-            title="Built on the Values of a Republic."
-            description="India's parliamentary democracy operates through co-equal constitutional pillars—the Executive, the Legislature, the Judiciary, and independent Constitutional Bodies."
-            actionLabel="Full Government Directory"
-            actionHref="/directory"
-          />
-
-          <div className="mb-10 relative aspect-[21/7] w-full rounded-xl overflow-hidden border border-[#E5E7EB]">
-            <Image
-              src="/images/government-parliament.jpg"
-              alt="Architectural view of the Indian Parliament (Sansad Bhavan) in New Delhi"
-              fill
-              sizes="100vw"
-              className="object-cover object-center"
-            />
-          </div>
-
-          <GovernmentStructureExplorer />
-        </div>
-      </section>
+      <ConstitutionalFrameworkSection />
 
       {/* SECTION 6 — Explore States & Union Territories */}
       <section
