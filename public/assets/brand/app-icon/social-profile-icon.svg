@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" fill="none" role="img" aria-label="Bharat Digital Social Profile Icon">
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+  <g transform="translate(212, 212) scale(12.5)">
+    <path d="M24 2L30.5 8.5L24 15L17.5 8.5Z" fill="#FF9933"/>
+    <path d="M15.5 10.5L6.5 19.5L4 24L6.5 28.5L15.5 37.5V24C15.5 19.5 18.5 16.5 22.5 14.5L15.5 10.5Z" fill="#1D1D1F"/>
+    <path d="M32.5 10.5L41.5 19.5L44 24L41.5 28.5L32.5 37.5V24C32.5 19.5 29.5 16.5 25.5 14.5L32.5 10.5Z" fill="#1D1D1F"/>
+    <path d="M18.2 22.5C18.5 19.2 20.8 17.2 24 15.8C27.2 17.2 29.5 19.2 29.8 22.5C27.6 20.3 25.8 19.3 24 18.7C22.2 19.3 20.4 20.3 18.2 22.5Z" fill="#000080"/>
+    <path d="M24 33L30.5 39.5L24 46L17.5 39.5Z" fill="#138808"/>
+  </g>
+</svg>

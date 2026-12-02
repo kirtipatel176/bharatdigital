@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+:root {
+  --bd-bg: #ffffff;
+  --bd-surface: #f5f5f7;
+  --bd-surface-elevated: #ffffff;
+  --bd-border: #e5e7eb;
+  --bd-text-primary: #1d1d1f;
+  --bd-text-secondary: #86868b;
+  --bd-navy: #000080;
+  --bd-blue: #0071e3;
+  --bd-blue-secondary: #0066cc;
+  --bd-saffron: #ff9933;
+  --bd-green: #138808;
+  --bd-font-scale: 1;
+}
+
+@theme inline {
+  --color-background: var(--bd-bg);
+  --color-foreground: var(--bd-text-primary);
+  --color-surface: var(--bd-surface);
+  --color-border-subtle: var(--bd-border);
+  --color-navy: var(--bd-navy);
+  --color-primary-blue: var(--bd-blue);
+  --color-saffron: var(--bd-saffron);
+  --color-india-green: var(--bd-green);
+  --color-text-secondary: var(--bd-text-secondary);
+  --font-sans: "SF Pro Display", "SF Pro Text", var(--font-inter), var(--font-devanagari), var(--font-gujarati), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  font-size: calc(16px * var(--bd-font-scale));
+  scroll-behavior: smooth;
+}
+
+html.reduce-motion,
+html.reduce-motion * {
+  scroll-behavior: auto !important;
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html.high-contrast {
+  --bd-bg: #ffffff;
+  --bd-surface: #f0f2f5;
+  --bd-border: #17202a;
+  --bd-text-primary: #000000;
+  --bd-text-secondary: #1f2937;
+  --bd-blue: #000080;
+}
+
+body {
+  background-color: var(--bd-bg);
+  color: var(--bd-text-primary);
+  font-family: "SF Pro Text", "SF Pro Display", var(--font-inter), var(--font-devanagari), var(--font-gujarati), -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Focus visible for WCAG 2.1 AA / GIGW 3.0 keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #0071e3;
+  outline-offset: 2px;
+}
+
+/* Skip to content link */
+.skip-to-content {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: #000080;
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.skip-to-content:focus {
+  left: 1rem;
+  top: 1rem;
+  border-radius: 0.375rem;
+}
+
+/* Editorial container */
+.bd-container {
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (min-width: 768px) {
+  .bd-container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .bd-container {
+    padding-left: 64px;
+    padding-right: 64px;
+  }
+}
+
+.bd-section {
+  padding-top: 88px;
+  padding-bottom: 88px;
+}
+
+@media (min-width: 1024px) {
+  .bd-section {
+    padding-top: 112px;
+    padding-bottom: 112px;
+  }
+}

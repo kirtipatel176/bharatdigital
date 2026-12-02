@@ -1,0 +1,184 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum EditorialRole {
+  AUTHOR
+  EDITOR
+  REVIEWER
+  PUBLISHER
+  ADMINISTRATOR
+}
+
+enum WorkflowStatus {
+  DRAFT
+  FACT_CHECK
+  REVIEW
+  APPROVED
+  PUBLISHED
+}
+
+enum TerritoryType {
+  STATE
+  UNION_TERRITORY
+}
+
+model Page {
+  id               String         @id @default(cuid())
+  slug             String         @unique
+  title            String
+  summary          String
+  body             Json
+  locale           String         @default("en")
+  status           WorkflowStatus @default(DRAFT)
+  sourceUrl        String?
+  lastVerifiedAt   DateTime?
+  publishedAt      DateTime?
+  revision         Int            @default(1)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+}
+
+model NewsItem {
+  id               String         @id @default(cuid())
+  slug             String         @unique
+  title            String
+  category         String
+  summary          String
+  content          Json
+  originalSource   String
+  sourceUrl        String
+  publicationDate  DateTime
+  lastVerifiedAt   DateTime?
+  status           WorkflowStatus @default(DRAFT)
+  locale           String         @default("en")
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+}
+
+model Ministry {
+  id               String             @id @default(cuid())
+  slug             String             @unique
+  name             String
+  category         String
+  mandate          String
+  officialWebsite  String
+  departments      Department[]
+  schemes          GovernmentScheme[]
+  lastVerifiedAt   DateTime?
+  updatedAt        DateTime           @updatedAt
+}
+
+model Department {
+  id               String   @id @default(cuid())
+  name             String
+  ministryId       String
+  ministry         Ministry @relation(fields: [ministryId], references: [id], onDelete: Cascade)
+  officialWebsite  String?
+}
+
+model StateUT {
+  id                    String        @id @default(cuid())
+  slug                  String        @unique
+  name                  String
+  type                  TerritoryType
+  region                String
+  capital               String
+  officialWebsite       String
+  areaSqKm              Int
+  officialLanguages     String[]
+  overview              String
+  geography             String
+  culture               String
+  economy               String
+  developmentHighlights String[]
+  latitude              Float
+  longitude             Float
+  lastVerifiedAt        DateTime?
+  updatedAt             DateTime      @updatedAt
+}
+
+model GovernmentScheme {
+  id                   String         @id @default(cuid())
+  slug                 String         @unique
+  name                 String
+  shortName            String
+  level                String
+  stateName            String?
+  category             String
+  targetBeneficiaries  String
+  objective            String
+  eligibility          String[]
+  benefits             String[]
+  applicationProcedure String[]
+  officialUrl          String
+  ministryId           String?
+  ministry             Ministry?      @relation(fields: [ministryId], references: [id])
+  status               WorkflowStatus @default(PUBLISHED)
+  lastVerifiedAt       DateTime?
+  updatedAt            DateTime       @updatedAt
+}
+
+model Publication {
+  id               String    @id @default(cuid())
+  title            String
+  publisher        String
+  year             String
+  category         String
+  summary          String
+  officialUrl      String
+  lastVerifiedAt   DateTime?
+  updatedAt        DateTime  @updatedAt
+}
+
+model NationalIndicator {
+  id               String   @id @default(cuid())
+  title            String
+  category         String
+  value            String
+  unit             String
+  source           String
+  sourceUrl        String
+  referencePeriod  String
+  lastUpdated      DateTime
+  note             String?
+}
+
+model MediaAsset {
+  id               String   @id @default(cuid())
+  title            String
+  filePath         String
+  altText          String
+  credit           String
+  licence          String
+  isGenerated      Boolean  @default(false)
+  createdAt        DateTime @default(now())
+}
+
+model Translation {
+  id               String   @id @default(cuid())
+  entityType       String
+  entityId         String
+  locale           String
+  field            String
+  value            String
+
+  @@unique([entityType, entityId, locale, field])
+}
+
+model EditorialAuditLog {
+  id               String         @id @default(cuid())
+  entityType       String
+  entityId         String
+  actorRole        EditorialRole
+  actorEmail       String
+  fromStatus       WorkflowStatus?
+  toStatus         WorkflowStatus
+  notes            String?
+  createdAt        DateTime       @default(now())
+}

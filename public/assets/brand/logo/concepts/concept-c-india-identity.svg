@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 64" width="360" height="64" fill="none" role="img" aria-label="Bharat Digital — Concept C: India Identity">
+  <!-- Symbol: India Identity (Abstracted Geographical Facets) -->
+  <g transform="translate(8, 8)">
+    <!-- Northern Crown Facet -->
+    <polygon points="24,2 32,12 24,18 16,12" fill="#FF9933"/>
+    <!-- Central East-West Span -->
+    <polygon points="6,20 42,20 35,30 13,30" fill="#1D1D1F"/>
+    <!-- Southern Peninsular Taper -->
+    <polygon points="15,32 33,32 24,47" fill="#138808"/>
+    <!-- Central Axis Datum -->
+    <circle cx="24" cy="25" r="2.5" fill="#FFFFFF"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="72" y="40" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="0.06em" fill="#1D1D1F">
+    BHARAT DIGITAL
+  </text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 64" width="360" height="64" fill="none" role="img" aria-label="Bharat Digital — Concept B: Digital Republic">
+  <!-- Symbol: Digital Republic (Concentric Civic Arcs + Digital Nodes) -->
+  <g transform="translate(8, 8)">
+    <!-- Outer Parliamentary Arc -->
+    <path d="M8 32C8 19.85 17.85 10 30 10C35.5 10 40.5 12 44.3 15.3" stroke="#1D1D1F" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M40 32C40 37.5 37.5 42.3 33.5 45.2" stroke="#1D1D1F" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Inner Digital Progress Arc -->
+    <path d="M15 32C15 23.7 21.7 17 30 17C34.2 17 38 18.7 40.7 21.5" stroke="#0071E3" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Civic Hub Node -->
+    <circle cx="28" cy="31" r="4.5" fill="#FF9933"/>
+    <!-- Base Foundation Line -->
+    <line x1="10" y1="42" x2="36" y2="42" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="72" y="40" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="24" letter-spacing="-0.025em">
+    <tspan font-weight="600" fill="#1D1D1F">Bharat</tspan>
+    <tspan font-weight="400" dx="5" fill="#86868B">Digital</tspan>
+  </text>
+</svg>
