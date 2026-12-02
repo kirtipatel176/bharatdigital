@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowRight, ChevronDown, Menu, Search, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Search } from "lucide-react";
 import { usePortal } from "@/lib/context/portal-context";
 import { LOCALE_LABELS, type Locale } from "@/lib/i18n/translations";
 import { searchPortal } from "@/data/search-index";
@@ -28,11 +28,29 @@ export function MainHeader() {
   const pathname = usePathname();
   const router = useRouter();
 
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const [activeMenuKey, setActiveMenuKey] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [expandedMobileKey, setExpandedMobileKey] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setMobileOpen(false);
+    setActiveMenuKey(null);
+    setSearchOpen(false);
+  }
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileOpen]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -182,11 +200,11 @@ export function MainHeader() {
       onMouseLeave={() => setActiveMenuKey(null)}
     >
       <header className="relative z-40 w-full bg-white border-b border-[#E5E7EB]">
-        {/* Restrained 2px national identity top accent */}
-        <div className="h-0.5 w-full flex" aria-hidden="true">
-          <div className="flex-1 bg-[#FF9933]" />
-          <div className="flex-1 bg-white" />
-          <div className="flex-1 bg-[#138808]" />
+        {/* Three-line national flag color accent */}
+        <div className="w-full flex flex-col" aria-hidden="true">
+          <div className="h-[2px] w-full bg-[#FF9933]" />
+          <div className="h-[2px] w-full bg-white" />
+          <div className="h-[2px] w-full bg-[#138808]" />
         </div>
 
         {/* Compact-Width Inner Container inside Full-Width Flat Header */}
@@ -302,13 +320,28 @@ export function MainHeader() {
                 setSearchOpen(false);
                 setActiveMenuKey(null);
               }}
-              className="lg:hidden inline-flex items-center text-[#1D1D1F] hover:text-[#0066CC]"
+              className="lg:hidden inline-flex items-center justify-center h-10 w-10 -mr-2 rounded-lg hover:bg-[#F5F5F7] transition-colors"
             >
-              {mobileOpen ? (
-                <X className="h-5 w-5 stroke-[1.75]" aria-hidden="true" />
-              ) : (
-                <Menu className="h-5 w-5 stroke-[1.75]" aria-hidden="true" />
-              )}
+              <span className="relative w-5 h-3.5 flex flex-col justify-between" aria-hidden="true">
+                <span
+                  className={cn(
+                    "block h-[2.5px] w-full rounded-full bg-[#FF9933] transition-all duration-200 origin-center",
+                    mobileOpen && "translate-y-[5.75px] rotate-45"
+                  )}
+                />
+                <span
+                  className={cn(
+                    "block h-[2.5px] w-full rounded-full bg-[#000080] transition-all duration-200",
+                    mobileOpen && "opacity-0 scale-x-0"
+                  )}
+                />
+                <span
+                  className={cn(
+                    "block h-[2.5px] w-full rounded-full bg-[#138808] transition-all duration-200 origin-center",
+                    mobileOpen && "-translate-y-[5.75px] -rotate-45"
+                  )}
+                />
+              </span>
             </button>
           </div>
         </div>
@@ -445,56 +478,134 @@ export function MainHeader() {
         {mobileOpen && (
           <nav
             aria-label="Mobile Navigation"
-            className="lg:hidden fixed inset-x-0 top-[66px] bottom-0 z-50 bg-white border-t border-[#E5E7EB] overflow-y-auto"
+            className="lg:hidden absolute inset-x-0 top-full h-[calc(100dvh-70px)] z-50 bg-white border-t border-[#E5E7EB] overflow-y-auto"
           >
-            <div className="max-w-[1120px] mx-auto px-5 py-8 flex flex-col justify-between min-h-full">
-              <ul className="divide-y divide-[#E5E7EB]">
-                {navItems.map((item) => {
-                  const isActive =
-                    item.href === "/"
-                      ? pathname === "/"
-                      : pathname.startsWith(item.href);
-
-                  return (
-                    <li key={item.key}>
-                      <Link
-                        href={item.href}
-                        onClick={() => setMobileOpen(false)}
-                        className={cn(
-                          "block py-4 text-xl font-medium transition-colors",
-                          isActive ? "text-[#0066CC]" : "text-[#1D1D1F] hover:text-[#0066CC]"
-                        )}
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  );
-                })}
-                <li>
-                  <Link
-                    href="/states"
-                    onClick={() => setMobileOpen(false)}
-                    className="block py-4 text-xl font-medium text-[#1D1D1F] hover:text-[#0066CC]"
-                  >
-                    States &amp; Union Territories
-                  </Link>
-                </li>
-              </ul>
-
-              <div className="pt-8 mt-8 border-t border-[#E5E7EB] flex items-center justify-between">
-                <span className="text-sm text-[#86868B]">Language</span>
-                <select
-                  aria-label="Select language on mobile"
-                  value={locale}
-                  onChange={(e) => setLocale(e.target.value as Locale)}
-                  className="bg-transparent text-sm font-medium text-[#1D1D1F] focus:outline-none"
+            <div className="max-w-[1120px] mx-auto px-5 py-6 flex flex-col justify-between min-h-full">
+              <div>
+                {/* Mobile Search Trigger */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    setSearchOpen(true);
+                  }}
+                  className="w-full mb-5 flex items-center gap-3 px-4 py-3 rounded-xl bg-[#F5F5F7] text-left text-sm text-[#86868B] hover:bg-[#EBEDF0] transition-colors"
                 >
-                  {(Object.keys(LOCALE_LABELS) as Locale[]).map((code) => (
-                    <option key={code} value={code}>
-                      {LOCALE_LABELS[code].nativeName}
-                    </option>
-                  ))}
-                </select>
+                  <Search className="h-4 w-4 text-[#86868B] shrink-0" aria-hidden="true" />
+                  <span className="truncate">{t.search.placeholder}</span>
+                </button>
+
+                <ul className="divide-y divide-[#E5E7EB]">
+                  {navItems.map((item) => {
+                    const isActive =
+                      item.href === "/"
+                        ? pathname === "/"
+                        : pathname.startsWith(item.href);
+                    const isExpanded = expandedMobileKey === item.key;
+
+                    return (
+                      <li key={item.key} className="py-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <Link
+                            href={item.href}
+                            onClick={() => setMobileOpen(false)}
+                            className={cn(
+                              "flex-1 py-3.5 text-[18px] font-medium transition-colors",
+                              isActive ? "text-[#0066CC]" : "text-[#1D1D1F] hover:text-[#0066CC]"
+                            )}
+                          >
+                            {item.label}
+                          </Link>
+                          {item.columns && (
+                            <button
+                              type="button"
+                              aria-expanded={isExpanded}
+                              aria-label={`${isExpanded ? "Collapse" : "Expand"} ${item.label} submenu`}
+                              onClick={() =>
+                                setExpandedMobileKey((prev) =>
+                                  prev === item.key ? null : item.key
+                                )
+                              }
+                              className="inline-flex items-center justify-center h-10 w-10 rounded-lg text-[#86868B] hover:text-[#1D1D1F] hover:bg-[#F5F5F7] transition-colors"
+                            >
+                              <ChevronDown
+                                className={cn(
+                                  "h-4 w-4 transition-transform duration-200",
+                                  isExpanded && "rotate-180 text-[#0066CC]"
+                                )}
+                                aria-hidden="true"
+                              />
+                            </button>
+                          )}
+                        </div>
+
+                        {item.columns && isExpanded && (
+                          <div className="pb-4 pl-3 space-y-4">
+                            {item.columns.map((col) => (
+                              <div key={col.heading} className="border-l-2 border-[#E5E7EB] pl-3.5">
+                                <p className="text-[11px] font-medium uppercase tracking-wider text-[#86868B] mb-2">
+                                  {col.heading}
+                                </p>
+                                <ul className="space-y-2">
+                                  {col.links.map((link) => (
+                                    <li key={link.label}>
+                                      <Link
+                                        href={link.href}
+                                        onClick={() => setMobileOpen(false)}
+                                        className="block py-1 text-[14px] text-[#1D1D1F] hover:text-[#0066CC] transition-colors"
+                                      >
+                                        {link.label}
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
+                  <li className="py-1">
+                    <Link
+                      href="/states"
+                      onClick={() => setMobileOpen(false)}
+                      className={cn(
+                        "block py-3.5 text-[18px] font-medium transition-colors",
+                        pathname.startsWith("/states")
+                          ? "text-[#0066CC]"
+                          : "text-[#1D1D1F] hover:text-[#0066CC]"
+                      )}
+                    >
+                      States &amp; Union Territories
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="pt-6 mt-6 border-t border-[#E5E7EB]">
+                <div className="flex items-center justify-between pb-5">
+                  <span className="text-sm text-[#86868B]">Language</span>
+                  <select
+                    aria-label="Select language on mobile"
+                    value={locale}
+                    onChange={(e) => setLocale(e.target.value as Locale)}
+                    className="bg-[#F5F5F7] rounded-lg px-3 py-1.5 text-sm font-medium text-[#1D1D1F] focus:outline-none"
+                  >
+                    {(Object.keys(LOCALE_LABELS) as Locale[]).map((code) => (
+                      <option key={code} value={code}>
+                        {LOCALE_LABELS[code].nativeName}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Subtle three-line flag color footer accent */}
+                <div className="w-full flex flex-col rounded-full overflow-hidden" aria-hidden="true">
+                  <div className="h-[2px] w-full bg-[#FF9933]" />
+                  <div className="h-[2px] w-full bg-white" />
+                  <div className="h-[2px] w-full bg-[#138808]" />
+                </div>
               </div>
             </div>
           </nav>

@@ -19,17 +19,16 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { QuickAccessSection } from "@/components/sections/QuickAccessSection";
 import { DiscoverIndiaSection } from "@/components/sections/DiscoverIndiaSection";
 import { ConstitutionalFrameworkSection } from "@/components/sections/ConstitutionalFrameworkSection";
+import { LatestNewsSection } from "@/components/sections/LatestNewsSection";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { UniversalSearchBar } from "@/components/interactive/UniversalSearchBar";
 import { InteractiveIndiaMap } from "@/components/interactive/InteractiveIndiaMap";
 import { EconomyCharts } from "@/components/interactive/EconomyCharts";
 import {
   InformationCard,
-  NewsListItem,
   StatisticBlock,
 } from "@/components/ui/editorial-cards";
 import { NATIONAL_INDICATORS } from "@/data/indicators";
-import { NEWS_ITEMS } from "@/data/news";
 import {
   CULTURE_CATEGORIES,
   DEVELOPMENT_PILLARS,
@@ -552,36 +551,8 @@ export function HomePageClient() {
         </div>
       </section>
 
-      {/* SECTION 13 — Latest National Updates */}
-      <section
-        aria-labelledby="news-heading"
-        className="bd-section bg-white border-b border-[#E5E7EB]"
-      >
-        <div className="bd-container">
-          <SectionHeader
-            eyebrow="Verified Official Sources"
-            title={t.sections.news}
-            description="Every entry links directly to its authoritative Government of India or constitutional institution source. No fabricated announcements."
-            actionLabel="View News Centre"
-            actionHref="/news"
-          />
-
-          <div className="divide-y divide-[#E5E7EB] border-t border-b border-[#E5E7EB]">
-            {NEWS_ITEMS.map((item) => (
-              <NewsListItem
-                key={item.id}
-                title={item.title}
-                summary={item.summary}
-                category={item.category}
-                publicationDate={item.publicationDate}
-                originalSource={item.originalSource}
-                sourceUrl={item.sourceUrl}
-                slug={item.slug}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* SECTION 13 — Latest News & Official Announcements */}
+      <LatestNewsSection />
 
       {/* SECTION 14 — National Data & Achievements */}
       <section aria-labelledby="data-heading" className="bd-section bg-[#F5F5F7]">
