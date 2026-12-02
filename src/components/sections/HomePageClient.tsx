@@ -17,6 +17,7 @@ import {
 import { usePortal } from "@/lib/context/portal-context";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { QuickAccessSection } from "@/components/sections/QuickAccessSection";
+import { DiscoverIndiaSection } from "@/components/sections/DiscoverIndiaSection";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { UniversalSearchBar } from "@/components/interactive/UniversalSearchBar";
 import { GovernmentStructureExplorer } from "@/components/interactive/GovernmentStructureExplorer";
@@ -153,79 +154,8 @@ export function HomePageClient() {
       {/* SECTION 3 — Citizen Gateway */}
       <QuickAccessSection />
 
-      {/* SECTION 4 — Discover India ("One Nation. Many Stories.") */}
-      <section aria-labelledby="about-india-heading" className="bd-section bg-[#F5F5F7]">
-        <div className="bd-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6">
-              <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-[#E5E7EB]">
-                <Image
-                  src="/images/about-india-diversity.jpg"
-                  alt="Historic sandstone river ghats and terraced stone architecture meeting green hills in morning light"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
-              <p className="text-[11px] text-[#86868B] mt-2">
-                Editorial illustration of India&apos;s geographical and historical heritage.
-              </p>
-            </div>
-
-            <div className="lg:col-span-6">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#0071E3] mb-2">
-                Discover India
-              </p>
-              <h2
-                id="about-india-heading"
-                className="text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-tight text-[#1D1D1F] leading-[1.12]"
-              >
-                One Nation. Many Stories.
-              </h2>
-              <p className="mt-4 text-base sm:text-[17px] text-[#86868B] leading-relaxed">
-                Spanning 3.287 million square kilometres from the Himalayan peaks to the Indian Ocean, India unites five millennia of continuous civilisation with a modern constitutional republic.
-              </p>
-
-              <dl className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 border-t border-[#E5E7EB] pt-6 text-sm">
-                <div>
-                  <dt className="font-semibold text-[#1D1D1F]">History &amp; Civilisation</dt>
-                  <dd className="text-[#86868B] mt-0.5">
-                    Indus–Sarasvati urban roots to the 1947 Independence movement.
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-[#1D1D1F]">Geography</dt>
-                  <dd className="text-[#86868B] mt-0.5">
-                    Himalayas, Indo-Gangetic plains, Deccan plateau, and 7,516 km coastline.
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-[#1D1D1F]">People &amp; Languages</dt>
-                  <dd className="text-[#86868B] mt-0.5">
-                    22 Scheduled Languages and rich pluralistic cultural traditions.
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-[#1D1D1F]">Constitution &amp; Symbols</dt>
-                  <dd className="text-[#86868B] mt-0.5">
-                    Sovereign, Socialist, Secular, Democratic Republic since 26 Jan 1950.
-                  </dd>
-                </div>
-              </dl>
-
-              <div className="mt-8">
-                <Link
-                  href="/about"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0071E3] px-6 py-3 text-sm font-medium text-white hover:bg-[#0066CC] transition-colors"
-                >
-                  <span>Explore History &amp; Identity</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* SECTION 4 — Discover India ("From Timeless Roots to New Horizons.") */}
+      <DiscoverIndiaSection />
 
       {/* SECTION 5 — Constitution and Democracy ("Built on the Values of a Republic.") */}
       <section
