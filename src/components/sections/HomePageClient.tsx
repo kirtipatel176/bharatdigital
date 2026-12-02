@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -8,10 +8,13 @@ import {
   BookOpen,
   Building2,
   Compass,
+  Droplets,
   FileCheck,
   Globe,
   Leaf,
   MessageSquareWarning,
+  Sun,
+  Trees,
   Users,
 } from "lucide-react";
 import { usePortal } from "@/lib/context/portal-context";
@@ -120,6 +123,7 @@ const CIVILISATION_MILESTONES = [
 
 export function HomePageClient() {
   const { t } = usePortal();
+  const [activeMilestoneIdx, setActiveMilestoneIdx] = useState(0);
 
   return (
     <>
@@ -297,9 +301,9 @@ export function HomePageClient() {
       >
         <div className="bd-container">
           <SectionHeader
-            eyebrow="Federal Republic"
-            title="Explore Every Part of India."
-            description="Interact with the map or searchable directory to explore all 28 States and 8 Union Territories—their capitals, geography, culture, and official portals."
+            eyebrow="EXPLORE INDIA"
+            title="Discover Every Corner of India."
+            description="Explore India's 28 states and 8 Union Territories. Discover their geography, people, culture, heritage, economy, and unique contributions to the nation."
             actionLabel="Browse All 36 Profiles"
             actionHref="/states"
           />
@@ -334,9 +338,9 @@ export function HomePageClient() {
             ))}
           </div>
 
-          {/* Civilisation Timeline Strip */}
+          {/* Interactive Civilisation Timeline Strip */}
           <div className="mt-14 pt-10 border-t border-[#E5E7EB]">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-widest text-[#FF9933] mb-1.5">
                   A Civilisation That Continues to Inspire
@@ -354,23 +358,48 @@ export function HomePageClient() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {CIVILISATION_MILESTONES.map((m) => (
-                <div
-                  key={m.title}
-                  className="rounded-xl border border-[#E5E7EB] bg-[#F5F5F7] p-6"
-                >
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
-                    {m.era}
-                  </p>
-                  <h4 className="mt-1.5 text-base font-semibold text-[#1D1D1F]">
-                    {m.title}
-                  </h4>
-                  <p className="mt-2 text-sm text-[#86868B] leading-relaxed">
-                    {m.detail}
-                  </p>
-                </div>
-              ))}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5" role="tablist" aria-label="Historical eras">
+              {CIVILISATION_MILESTONES.map((m, idx) => {
+                const isSelected = idx === activeMilestoneIdx;
+                return (
+                  <button
+                    key={m.title}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setActiveMilestoneIdx(idx)}
+                    className={`text-left rounded-xl border p-5 transition-all ${
+                      isSelected
+                        ? "border-[#0071E3] bg-[#0071E3]/5 shadow-xs"
+                        : "border-[#E5E7EB] bg-[#F5F5F7] hover:border-[#86868B]"
+                    }`}
+                  >
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
+                      {m.era}
+                    </p>
+                    <h4 className="mt-1.5 text-base font-semibold text-[#1D1D1F]">
+                      {m.title}
+                    </h4>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="rounded-xl border border-[#E5E7EB] bg-[#F5F5F7] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
+                  {CIVILISATION_MILESTONES[activeMilestoneIdx].era}
+                </span>
+                <h4 className="text-lg font-semibold text-[#1D1D1F] mt-1">
+                  {CIVILISATION_MILESTONES[activeMilestoneIdx].title}
+                </h4>
+                <p className="mt-1.5 text-sm text-[#86868B] leading-relaxed max-w-3xl">
+                  {CIVILISATION_MILESTONES[activeMilestoneIdx].detail}
+                </p>
+              </div>
+              <span className="text-[11px] text-[#86868B] shrink-0">
+                Historical Synthesis • Archaeological &amp; Constitutional Archives
+              </span>
             </div>
           </div>
         </div>
@@ -571,10 +600,70 @@ export function HomePageClient() {
         </div>
       </section>
 
-      {/* SECTION 12 — India and the World */}
+      {/* SECTION 12 — Environment & Sustainability */}
+      <section
+        id="environment"
+        aria-labelledby="environment-heading"
+        className="bd-section bg-[#F5F5F7] border-b border-[#E5E7EB]"
+      >
+        <div className="bd-container">
+          <SectionHeader
+            eyebrow="Environment & Sustainability"
+            title="Stewarding Biodiversity & Clean Energy."
+            description="From the Western Ghats and Himalayan ecosystems to solar parks, watershed restoration, and climate-resilient agriculture, India balances growth with ecological stewardship."
+            actionLabel="Explore Sustainability Data"
+            actionHref="/development"
+          />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-5 relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#E5E7EB] bg-white">
+              <Image
+                src="/images/about-india-diversity.jpg"
+                alt="Natural landscapes, forests, and biodiversity across India's ecological zones"
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover object-center"
+              />
+            </div>
+
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <InformationCard
+                icon={Trees}
+                meta="Biodiversity & Forests"
+                title="Forests & Wildlife Corridors"
+                description="Protected national parks, tiger reserves, and community-led afforestation safeguard 4 of the world's 36 biodiversity hotspots."
+              />
+              <InformationCard
+                icon={Sun}
+                meta="Clean Transition"
+                title="Renewable Energy Expansion"
+                description="Grid-scale solar, wind, and green hydrogen missions are accelerating India's non-fossil electricity capacity."
+              />
+              <InformationCard
+                icon={Droplets}
+                meta="Water Security"
+                title="Watershed & River Conservation"
+                description="Basin rejuvenation, rainwater harvesting, and micro-irrigation strengthen resilience across arid and deltaic regions."
+              />
+              <InformationCard
+                icon={Leaf}
+                meta="Climate Resilience"
+                title="Sustainable Agriculture"
+                description="Soil health cards, organic farming clusters in the Northeast, and coastal mangrove restoration support rural livelihoods."
+              />
+            </div>
+          </div>
+
+          <p className="mt-6 text-xs text-[#86868B]">
+            Reference frameworks: Ministry of Environment, Forest and Climate Change (MoEFCC) &amp; Ministry of New and Renewable Energy (MNRE).
+          </p>
+        </div>
+      </section>
+
+      {/* SECTION 13 — India and the World */}
       <section
         aria-labelledby="global-heading"
-        className="bd-section bg-[#F5F5F7] border-b border-[#E5E7EB]"
+        className="bd-section bg-white border-b border-[#E5E7EB]"
       >
         <div className="bd-container">
           <SectionHeader

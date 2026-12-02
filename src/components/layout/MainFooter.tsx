@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePortal } from "@/lib/context/portal-context";
 
@@ -36,7 +37,7 @@ export function MainFooter() {
         {/* Directory columns */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>
-            <img
+            <Image
               src="/assets/brand/logo/bharat-digital-logo-primary.png"
               alt={t.brandName}
               width={168}
@@ -71,6 +72,7 @@ export function MainFooter() {
               <li><Link href="/culture" className="text-[#17202A] hover:text-[#174A83]">Culture &amp; Heritage</Link></li>
               <li><Link href="/world" className="text-[#17202A] hover:text-[#174A83]">India &amp; The World</Link></li>
               <li><Link href="/citizen-services" className="text-[#17202A] hover:text-[#174A83]">Citizen Information</Link></li>
+              <li><Link href="/citizen-services#publications" className="text-[#17202A] hover:text-[#174A83]">Official Publications</Link></li>
             </ul>
           </div>
 

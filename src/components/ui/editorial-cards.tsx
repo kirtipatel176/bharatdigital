@@ -76,9 +76,7 @@ export function InformationCard({
   return (
     <div className="rounded-xl border border-[#E5E7EB] bg-white p-6 transition-colors hover:border-[#D1D5DB]">
       {Icon && (
-        <div className="h-9 w-9 rounded-lg bg-[#F5F5F7] border border-[#E5E7EB] flex items-center justify-center mb-4">
-          <Icon className="h-4 w-4 text-[#0071E3]" aria-hidden="true" />
-        </div>
+        <Icon className="h-4 w-4 text-[#1D1D1F] stroke-[1.75] mb-3.5" aria-hidden="true" />
       )}
       {meta && (
         <p className="text-[11px] font-semibold uppercase tracking-wider text-[#86868B] mb-1">
@@ -137,21 +135,19 @@ export function NavigationCard({
   return (
     <Link
       href={href}
-      className="group flex items-start gap-4 py-5 border-b border-[#E5E7EB] hover:border-[#0071E3] transition-colors"
+      className="group flex items-start gap-3.5 py-5 border-b border-[#E5E7EB] hover:border-[#0066CC] transition-colors"
     >
-      <div className="h-10 w-10 rounded-lg bg-[#F5F5F7] border border-[#E5E7EB] flex items-center justify-center shrink-0 group-hover:bg-[#0071E3] transition-colors">
-        <Icon
-          className="h-4 w-4 text-[#0071E3] group-hover:text-white transition-colors"
-          aria-hidden="true"
-        />
-      </div>
+      <Icon
+        className="mt-1 h-4 w-4 text-[#1D1D1F] stroke-[1.75] group-hover:text-[#0066CC] transition-colors shrink-0"
+        aria-hidden="true"
+      />
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-base font-semibold text-[#1D1D1F] group-hover:text-[#0071E3] transition-colors">
+          <h3 className="text-base font-semibold text-[#1D1D1F] group-hover:text-[#0066CC] transition-colors">
             {title}
           </h3>
           <ArrowRight
-            className="h-4 w-4 text-[#86868B] group-hover:translate-x-0.5 group-hover:text-[#0071E3] transition-all shrink-0"
+            className="h-4 w-4 text-[#86868B] group-hover:translate-x-0.5 group-hover:text-[#0066CC] transition-all shrink-0"
             aria-hidden="true"
           />
         </div>
