@@ -41,7 +41,11 @@ export function matchesStateQuery(st: StateUT, query: string): boolean {
   return false;
 }
 
-export function InteractiveIndiaMap() {
+export function InteractiveIndiaMap({
+  showDirectory = true,
+}: {
+  showDirectory?: boolean;
+}) {
   const [selectedState, setSelectedState] = useState<StateUT>(
     STATES_AND_UTS.find((s) => s.id === "gj") ?? STATES_AND_UTS[0]
   );
@@ -98,14 +102,14 @@ export function InteractiveIndiaMap() {
   }, [filteredStates]);
 
   return (
-    <div className="space-y-12">
-      {/* Search & Filter Toolbar */}
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div className="flex flex-col gap-5 lg:gap-7">
+      {/* Search & Filter Toolbar (Above the map on all viewports) */}
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           {/* Search Input with Autocomplete */}
-          <div className="relative w-full md:max-w-md">
+          <div className="relative w-full lg:max-w-md">
             <Search
-              className="absolute left-3.5 top-3 h-4 w-4 text-[#667085] pointer-events-none"
+              className="absolute left-3.5 top-3 h-4 w-4 text-[#86868B] pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -119,14 +123,14 @@ export function InteractiveIndiaMap() {
               }}
               placeholder="Search a state or Union Territory..."
               aria-label="Search a state or Union Territory"
-              className="w-full h-10 pl-10 pr-9 rounded-xl border border-[#E5E7EB] bg-white text-sm text-[#17202A] placeholder:text-[#667085] focus:outline-none focus:border-[#174A83]"
+              className="w-full h-10 pl-10 pr-9 rounded-full border border-[#E5E7EB] bg-white text-sm text-[#1D1D1F] placeholder:text-[#86868B] focus:outline-none focus:border-[#0071E3]"
             />
             {searchTerm && (
               <button
                 type="button"
                 onClick={() => setSearchTerm("")}
                 aria-label="Clear search"
-                className="absolute right-2.5 top-2.5 h-5 w-5 rounded-full flex items-center justify-center text-[#667085] hover:bg-[#F7F8FA]"
+                className="absolute right-3 top-2.5 h-5 w-5 rounded-full flex items-center justify-center text-[#86868B] hover:bg-[#F5F5F7]"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -147,14 +151,14 @@ export function InteractiveIndiaMap() {
                       className="w-full px-3.5 py-2 text-left hover:bg-[#F7F8FA] flex items-center justify-between gap-2 text-xs"
                     >
                       <span>
-                        <strong className="font-semibold text-[#17202A]">
+                        <strong className="font-semibold text-[#1D1D1F]">
                           {st.name}
                         </strong>
-                        <span className="text-[#667085] ml-1.5">
+                        <span className="text-[#86868B] ml-1.5">
                           • Capital: {st.capital}
                         </span>
                       </span>
-                      <span className="text-[11px] text-[#174A83] font-medium shrink-0">
+                      <span className="text-[11px] text-[#0066CC] font-medium shrink-0">
                         {st.type === "Union Territory" ? "UT" : "State"}
                       </span>
                     </button>
@@ -164,15 +168,15 @@ export function InteractiveIndiaMap() {
             )}
           </div>
 
-          <p className="text-xs text-[#667085]">
-            Showing <strong className="text-[#17202A]">{filteredStates.length}</strong> of{" "}
-            <strong className="text-[#17202A]">36</strong> territories (28 States &amp; 8 UTs)
+          <p className="hidden lg:block text-xs text-[#86868B]">
+            Showing <strong className="text-[#1D1D1F]">{filteredStates.length}</strong> of{" "}
+            <strong className="text-[#1D1D1F]">36</strong> territories (28 States &amp; 8 UTs)
           </p>
         </div>
 
-        {/* Region & Type Filter Pills */}
+        {/* Region & Type Filter Pills — Single-Row Horizontal Scroll on Mobile */}
         <div
-          className="flex flex-wrap items-center gap-2"
+          className="flex items-center gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0"
           role="group"
           aria-label="Filter map and directory by region or administrative type"
         >
@@ -184,10 +188,10 @@ export function InteractiveIndiaMap() {
                 type="button"
                 onClick={() => setActiveFilter(opt)}
                 aria-pressed={isActive}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors border ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shrink-0 transition-colors border ${
                   isActive
-                    ? "bg-[#000080] text-white border-[#000080]"
-                    : "bg-white text-[#17202A] border-[#E5E7EB] hover:border-[#174A83] hover:bg-[#F7F8FA]"
+                    ? "bg-[#1D1D1F] text-white border-[#1D1D1F]"
+                    : "bg-white text-[#1D1D1F] border-[#E5E7EB] hover:border-[#0066CC] hover:text-[#0066CC]"
                 }`}
               >
                 {opt.label}
@@ -197,8 +201,8 @@ export function InteractiveIndiaMap() {
         </div>
       </div>
 
-      {/* Main Split Editorial Layout: ~65% Map / ~35% Information Panel */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      {/* Main Split Editorial Layout: ~65% Map / ~35% Panel on Desktop, Map then Panel on Mobile */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
         <div className="lg:col-span-8">
           <IndiaMapCanvas
             states={STATES_AND_UTS}
@@ -215,7 +219,8 @@ export function InteractiveIndiaMap() {
       </div>
 
       {/* Supporting Searchable Directory: Explore States and Union Territories */}
-      <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 sm:p-8">
+      {showDirectory && (
+        <div className="order-3 rounded-2xl border border-[#E5E7EB] bg-white p-6 sm:p-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E5E7EB]">
           <div>
             <h3 className="text-xl font-semibold tracking-tight text-[#17202A]">
@@ -308,7 +313,8 @@ export function InteractiveIndiaMap() {
             ))}
           </div>
         )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

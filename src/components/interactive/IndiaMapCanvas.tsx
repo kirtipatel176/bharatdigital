@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { geoMercator, geoPath, type GeoPermissibleObjects } from "d3-geo";
+import { geoGraticule, geoMercator, geoPath, type GeoPermissibleObjects } from "d3-geo";
 import { AlertCircle, Maximize2, Minus, Plus, RotateCcw } from "lucide-react";
 import type { StateUT } from "@/data/states";
 
@@ -26,7 +26,7 @@ interface IndiaMapCanvasProps {
 
 const SVG_WIDTH = 800;
 const SVG_HEIGHT = 860;
-const SMALL_TERRITORY_IDS = new Set(["ch", "dl", "py", "dn", "ga", "sk"]);
+const SMALL_TERRITORY_IDS = new Set(["ch", "dl", "py", "dn", "ga", "sk", "ld"]);
 
 export function IndiaMapCanvas({
   states,
@@ -84,12 +84,13 @@ export function IndiaMapCanvas({
   }, [states]);
 
   // Main projection fitted to the complete extent of India (including Ladakh, J&K, Arunachal, Gujarat, Islands)
-  const { pathGenerator, projection, featurePaths, lakshadweepInset, andamanInset } =
+  const { pathGenerator, projection, graticulePath, featurePaths, lakshadweepInset, andamanInset } =
     useMemo(() => {
       if (!geoData) {
         return {
           pathGenerator: null,
           projection: null,
+          graticulePath: "",
           featurePaths: [],
           lakshadweepInset: null,
           andamanInset: null,
@@ -98,12 +99,13 @@ export function IndiaMapCanvas({
 
       const proj = geoMercator().fitExtent(
         [
-          [32, 24],
-          [SVG_WIDTH - 32, SVG_HEIGHT - 28],
+          [28, 22],
+          [SVG_WIDTH - 28, SVG_HEIGHT - 28],
         ],
         geoData as GeoPermissibleObjects
       );
       const pathGen = geoPath(proj);
+      const graticule = pathGen(geoGraticule().step([6, 6])()) ?? "";
 
       const paths = geoData.features.map((feature: IndiaFeature) => {
         const st = stateByGeoName.get(feature.properties.st_nm) ?? null;
@@ -140,6 +142,7 @@ export function IndiaMapCanvas({
       return {
         pathGenerator: pathGen,
         projection: proj,
+        graticulePath: graticule,
         featurePaths: paths,
         lakshadweepInset: buildInset("Lakshadweep", 104),
         andamanInset: buildInset("Andaman and Nicobar Islands", 104),
@@ -299,13 +302,25 @@ export function IndiaMapCanvas({
                 y={0}
                 width={SVG_WIDTH}
                 height={SVG_HEIGHT}
-                fill="#F7F8FA"
+                fill="#F8FAFC"
               />
 
               <g
                 transform={mapTransform}
                 style={{ transition: isDragging ? "none" : "transform 220ms ease-out" }}
               >
+                {/* Subtle Cartographic Graticule Hairlines */}
+                {graticulePath && (
+                  <path
+                    d={graticulePath}
+                    fill="none"
+                    stroke="#E2E8F0"
+                    strokeOpacity={0.65}
+                    strokeWidth={0.6}
+                    vectorEffect="non-scaling-stroke"
+                    className="pointer-events-none"
+                  />
+                )}
                 {/* State & UT Polygons */}
                 {featurePaths.map(({ feature, state: st, d }) => {
                   const isSelected = st?.id === selectedState.id;
@@ -388,11 +403,24 @@ export function IndiaMapCanvas({
                             />
                           )}
                           <circle
-                            r={(isSelected ? 4.2 : 3.4) / zoom}
+                            r={(isSelected ? 4.5 : 3.6) / zoom}
                             fill={isUT ? "#FF9933" : "#000080"}
                             stroke="#FFFFFF"
                             strokeWidth={1.2 / zoom}
                           />
+                          {st.id === "ld" && (
+                            <text
+                              x={-8 / zoom}
+                              y={12 / zoom}
+                              textAnchor="end"
+                              fontSize={8.5 / zoom}
+                              fontWeight={isSelected ? 700 : 500}
+                              fill={isSelected ? "#000080" : "#475569"}
+                              className="pointer-events-none select-none"
+                            >
+                              Lakshadweep
+                            </text>
+                          )}
                         </g>
                       );
                     })}
@@ -503,79 +531,88 @@ export function IndiaMapCanvas({
               </button>
             </div>
 
-            {/* Island Locator Inset: Lakshadweep (Bottom Left) */}
-            {lakshadweepInset && lakshadweepInset.state && (
-              <button
-                type="button"
-                onClick={() => onSelectState(lakshadweepInset.state!)}
-                aria-label={`Lakshadweep Island Locator Inset — Capital: ${lakshadweepInset.state.capital}`}
-                aria-pressed={selectedState.id === lakshadweepInset.state.id}
-                className={`absolute bottom-3 left-3 z-10 rounded-xl border p-2 bg-white/95 backdrop-blur-sm shadow-sm text-left transition-colors ${
-                  selectedState.id === lakshadweepInset.state.id
-                    ? "border-[#000080] ring-1 ring-[#000080]"
-                    : "border-[#E5E7EB] hover:border-[#174A83]"
-                }`}
-              >
-                <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#667085] mb-1">
-                  Lakshadweep
-                </span>
-                <svg
-                  width={76}
-                  height={64}
-                  viewBox={`0 0 ${lakshadweepInset.boxSize} ${lakshadweepInset.boxSize}`}
-                  aria-hidden="true"
-                  className="bg-[#F7F8FA] rounded-md border border-[#E5E7EB]"
-                >
-                  <path
-                    d={lakshadweepInset.d}
-                    fill={
+            {/* Island Locator Insets Bar (Dedicated Strip — Never Overlaps Kerala or Mainland) */}
+            {(lakshadweepInset?.state || andamanInset?.state) && (
+              <div className="grid grid-cols-2 gap-2.5 px-3 py-2.5 bg-white border-t border-[#E5E7EB]">
+                {lakshadweepInset && lakshadweepInset.state && (
+                  <button
+                    type="button"
+                    onClick={() => onSelectState(lakshadweepInset.state!)}
+                    aria-label={`Lakshadweep Island Locator Inset — Capital: ${lakshadweepInset.state.capital}`}
+                    aria-pressed={selectedState.id === lakshadweepInset.state.id}
+                    className={`flex items-center gap-3 rounded-xl border p-2 text-left transition-colors ${
                       selectedState.id === lakshadweepInset.state.id
-                        ? "#DBEAFE"
-                        : "#FFFFFF"
-                    }
-                    stroke="#000080"
-                    strokeWidth={2}
-                  />
-                  <circle cx={52} cy={52} r={5} fill="#FF9933" stroke="#FFFFFF" strokeWidth={1.5} />
-                </svg>
-              </button>
-            )}
+                        ? "border-[#000080] bg-[#EFF6FF]/50 ring-1 ring-[#000080]"
+                        : "border-[#E5E7EB] bg-[#F8FAFC] hover:border-[#0066CC]"
+                    }`}
+                  >
+                    <svg
+                      viewBox={`0 0 ${lakshadweepInset.boxSize} ${lakshadweepInset.boxSize}`}
+                      aria-hidden="true"
+                      className="w-11 h-10 shrink-0 bg-white rounded-md border border-[#E5E7EB]"
+                    >
+                      <path
+                        d={lakshadweepInset.d}
+                        fill={
+                          selectedState.id === lakshadweepInset.state.id
+                            ? "#DBEAFE"
+                            : "#F8FAFC"
+                        }
+                        stroke="#000080"
+                        strokeWidth={2}
+                      />
+                      <circle cx={52} cy={52} r={5} fill="#FF9933" stroke="#FFFFFF" strokeWidth={1.5} />
+                    </svg>
+                    <div className="min-w-0">
+                      <span className="block text-[11px] font-semibold text-[#1D1D1F] truncate">
+                        Lakshadweep
+                      </span>
+                      <span className="block text-[10px] text-[#86868B] truncate">
+                        Inset • {lakshadweepInset.state.capital}
+                      </span>
+                    </div>
+                  </button>
+                )}
 
-            {/* Island Locator Inset: Andaman & Nicobar Islands (Bottom Right) */}
-            {andamanInset && andamanInset.state && (
-              <button
-                type="button"
-                onClick={() => onSelectState(andamanInset.state!)}
-                aria-label={`Andaman and Nicobar Islands Locator Inset — Capital: ${andamanInset.state.capital}`}
-                aria-pressed={selectedState.id === andamanInset.state.id}
-                className={`absolute bottom-3 right-3 z-10 rounded-xl border p-2 bg-white/95 backdrop-blur-sm shadow-sm text-left transition-colors ${
-                  selectedState.id === andamanInset.state.id
-                    ? "border-[#000080] ring-1 ring-[#000080]"
-                    : "border-[#E5E7EB] hover:border-[#174A83]"
-                }`}
-              >
-                <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#667085] mb-1">
-                  Andaman &amp; Nicobar
-                </span>
-                <svg
-                  width={76}
-                  height={64}
-                  viewBox={`0 0 ${andamanInset.boxSize} ${andamanInset.boxSize}`}
-                  aria-hidden="true"
-                  className="bg-[#F7F8FA] rounded-md border border-[#E5E7EB]"
-                >
-                  <path
-                    d={andamanInset.d}
-                    fill={
+                {andamanInset && andamanInset.state && (
+                  <button
+                    type="button"
+                    onClick={() => onSelectState(andamanInset.state!)}
+                    aria-label={`Andaman and Nicobar Islands Locator Inset — Capital: ${andamanInset.state.capital}`}
+                    aria-pressed={selectedState.id === andamanInset.state.id}
+                    className={`flex items-center gap-3 rounded-xl border p-2 text-left transition-colors ${
                       selectedState.id === andamanInset.state.id
-                        ? "#DBEAFE"
-                        : "#FFFFFF"
-                    }
-                    stroke="#000080"
-                    strokeWidth={1.5}
-                  />
-                </svg>
-              </button>
+                        ? "border-[#000080] bg-[#EFF6FF]/50 ring-1 ring-[#000080]"
+                        : "border-[#E5E7EB] bg-[#F8FAFC] hover:border-[#0066CC]"
+                    }`}
+                  >
+                    <svg
+                      viewBox={`0 0 ${andamanInset.boxSize} ${andamanInset.boxSize}`}
+                      aria-hidden="true"
+                      className="w-11 h-10 shrink-0 bg-white rounded-md border border-[#E5E7EB]"
+                    >
+                      <path
+                        d={andamanInset.d}
+                        fill={
+                          selectedState.id === andamanInset.state.id
+                            ? "#DBEAFE"
+                            : "#F8FAFC"
+                        }
+                        stroke="#000080"
+                        strokeWidth={1.5}
+                      />
+                    </svg>
+                    <div className="min-w-0">
+                      <span className="block text-[11px] font-semibold text-[#1D1D1F] truncate">
+                        Andaman &amp; Nicobar
+                      </span>
+                      <span className="block text-[10px] text-[#86868B] truncate">
+                        Inset • {andamanInset.state.capital}
+                      </span>
+                    </div>
+                  </button>
+                )}
+              </div>
             )}
           </div>
         )}

@@ -199,7 +199,7 @@ export function HomePageClient() {
             actionHref="/states"
           />
 
-          <InteractiveIndiaMap />
+          <InteractiveIndiaMap showDirectory={false} />
         </div>
       </section>
 

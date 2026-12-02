@@ -52,20 +52,41 @@ export function StateInfoPanel({ selectedState }: StateInfoPanelProps) {
         </div>
 
         {/* Core Editorial Details */}
-        <div className="p-6">
-          <h3 className="text-2xl font-semibold tracking-tight text-[#17202A]">
+        <div className="p-5 sm:p-6">
+          <h3 className="text-2xl font-bold tracking-tight text-[#1D1D1F]">
             {selectedState.name}
           </h3>
 
-          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#667085]">
-            <span className="inline-flex items-center gap-1 font-medium text-[#17202A]">
-              <MapPin className="h-3.5 w-3.5 text-[#174A83]" aria-hidden="true" />
-              Capital: {selectedState.capital}
-            </span>
-            <span>Area: {selectedState.areaSqKm.toLocaleString("en-IN")} km²</span>
+          {/* Clean 3-Metric Editorial Strip */}
+          <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-[#F5F5F7] p-3 text-xs">
+            <div className="min-w-0">
+              <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#86868B]">
+                Capital
+              </span>
+              <span className="mt-0.5 flex items-center gap-1 font-semibold text-[#1D1D1F] truncate">
+                <MapPin className="h-3 w-3 text-[#0071E3] shrink-0" aria-hidden="true" />
+                <span className="truncate">{selectedState.capital}</span>
+              </span>
+            </div>
+            <div className="min-w-0 border-l border-[#E5E7EB] pl-2.5">
+              <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#86868B]">
+                Area
+              </span>
+              <span className="mt-0.5 block font-semibold text-[#1D1D1F] truncate">
+                {selectedState.areaSqKm.toLocaleString("en-IN")} km²
+              </span>
+            </div>
+            <div className="min-w-0 border-l border-[#E5E7EB] pl-2.5">
+              <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#86868B]">
+                Formed
+              </span>
+              <span className="mt-0.5 block font-semibold text-[#1D1D1F] truncate">
+                {selectedState.formationYear.split(" ")[0]}
+              </span>
+            </div>
           </div>
 
-          <p className="mt-4 text-sm text-[#17202A] leading-relaxed">
+          <p className="mt-4 text-sm text-[#1D1D1F] leading-relaxed">
             {selectedState.overview}
           </p>
 
@@ -159,7 +180,7 @@ export function StateInfoPanel({ selectedState }: StateInfoPanelProps) {
         </a>
         <Link
           href={`/states/${selectedState.slug}`}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#000080] px-4 py-2 text-xs font-medium text-white hover:bg-[#174A83] transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[#0071E3] hover:bg-[#0066CC] px-4 py-2 text-xs font-medium text-white transition-colors"
         >
           Explore Full Profile
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

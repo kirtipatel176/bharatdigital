@@ -36,28 +36,28 @@ export function UniversalSearchBar({ compact = false }: { compact?: boolean }) {
   return (
     <div className={compact ? "w-full" : "w-full max-w-4xl mx-auto"}>
       <form onSubmit={handleSubmit} role="search" aria-label={t.search.title}>
-        <div className="relative flex flex-col sm:flex-row gap-2 rounded-xl border border-[#E5E7EB] bg-white p-2 shadow-sm focus-within:border-[#174A83] focus-within:ring-2 focus-within:ring-[#174A83]/15 transition-all">
-          <div className="relative flex-1 flex items-center">
-            <Search
-              className="absolute left-3.5 h-5 w-5 text-[#667085] pointer-events-none"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              onFocus={() => setFocused(true)}
-              onBlur={() => setTimeout(() => setFocused(false), 180)}
-              placeholder={t.search.placeholder}
-              aria-label={t.search.placeholder}
-              className="w-full h-11 pl-11 pr-3 text-sm sm:text-base text-[#17202A] placeholder:text-[#667085] bg-transparent focus:outline-none"
-            />
-          </div>
+        <div className="relative flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white p-1.5 pl-4 shadow-xs focus-within:border-[#0071E3] focus-within:ring-2 focus-within:ring-[#0071E3]/15 transition-all">
+          <Search
+            className="h-4 w-4 text-[#86868B] shrink-0 pointer-events-none"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setTimeout(() => setFocused(false), 180)}
+            placeholder={t.search.placeholder}
+            aria-label={t.search.placeholder}
+            className="w-full min-w-0 h-10 px-2 text-sm sm:text-base text-[#1D1D1F] placeholder:text-[#86868B] bg-transparent focus:outline-none"
+          />
           <button
             type="submit"
-            className="h-11 px-6 rounded-lg bg-[#000080] text-white text-sm font-medium hover:bg-[#174A83] transition-colors shrink-0"
+            aria-label={t.search.button}
+            className="h-10 px-4 sm:px-6 rounded-full bg-[#0071E3] hover:bg-[#0066CC] text-white text-sm font-medium transition-colors shrink-0 inline-flex items-center justify-center gap-1.5"
           >
-            {t.search.button}
+            <Search className="h-4 w-4 sm:hidden" aria-hidden="true" />
+            <span className="hidden sm:inline">{t.search.button}</span>
           </button>
         </div>
 
@@ -107,18 +107,22 @@ export function UniversalSearchBar({ compact = false }: { compact?: boolean }) {
         )}
       </form>
 
-      {/* Category Filter Pills */}
-      <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Search categories">
+      {/* Category Filter Pills — Single-Row Horizontal Scroll on Mobile */}
+      <div
+        className="mt-4 flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
+        role="group"
+        aria-label="Search categories"
+      >
         {SEARCH_CATEGORIES.map((cat) => (
           <button
             key={cat}
             type="button"
             onClick={() => setCategory(cat)}
             aria-pressed={category === cat}
-            className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0 transition-colors ${
               category === cat
-                ? "bg-[#000080] text-white border-[#000080]"
-                : "bg-white text-[#667085] border-[#E5E7EB] hover:border-[#174A83] hover:text-[#17202A]"
+                ? "bg-[#1D1D1F] text-white border-[#1D1D1F]"
+                : "bg-white text-[#6E6E73] border-[#E5E7EB] hover:border-[#0066CC] hover:text-[#1D1D1F]"
             }`}
           >
             {cat}
@@ -128,8 +132,8 @@ export function UniversalSearchBar({ compact = false }: { compact?: boolean }) {
 
       {/* Popular Searches */}
       {!compact && (
-        <div className="mt-5 flex flex-wrap items-center gap-2 text-xs text-[#667085]">
-          <span className="font-medium">{t.search.popularLabel}</span>
+        <div className="mt-4 flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0 text-xs text-[#86868B]">
+          <span className="font-medium shrink-0">{t.search.popularLabel}</span>
           {POPULAR_SEARCHES.map((term) => (
             <button
               key={term}
@@ -138,7 +142,7 @@ export function UniversalSearchBar({ compact = false }: { compact?: boolean }) {
                 setQuery(term);
                 router.push(`/search?q=${encodeURIComponent(term)}`);
               }}
-              className="rounded-md bg-[#F7F8FA] px-2.5 py-1 text-[#174A83] hover:bg-[#E5E7EB]/70 transition-colors font-medium"
+              className="rounded-full bg-[#F5F5F7] px-3 py-1 text-[#0066CC] hover:bg-[#E5E7EB]/70 transition-colors font-medium whitespace-nowrap shrink-0"
             >
               {term}
             </button>
