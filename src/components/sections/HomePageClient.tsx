@@ -23,7 +23,6 @@ import { ConnectedWorldSection } from "@/components/sections/ConnectedWorldSecti
 import { LatestNewsSection } from "@/components/sections/LatestNewsSection";
 import { IndiaInNumbersSection } from "@/components/sections/IndiaInNumbersSection";
 import { SectionHeader } from "@/components/sections/SectionHeader";
-import { UniversalSearchBar } from "@/components/interactive/UniversalSearchBar";
 import { InteractiveIndiaMap } from "@/components/interactive/InteractiveIndiaMap";
 import { EconomyCharts } from "@/components/interactive/EconomyCharts";
 import {
@@ -121,10 +120,10 @@ export function HomePageClient() {
       {/* SECTION 1 — Hero */}
       <HeroSection />
 
-      {/* SECTION 2 — Universal Search & India at a Glance */}
+      {/* SECTION 2 — India at a Glance */}
       <section
-        aria-labelledby="search-heading"
-        className="relative py-12 sm:py-16 bg-[#F5F5F7] border-b border-[#E5E7EB]"
+        aria-label="India at a Glance"
+        className="relative py-8 sm:py-12 bg-[#F5F5F7] border-b border-[#E5E7EB]"
       >
         {/* Subtle India Tricolor Precision Hairline */}
         <div aria-hidden="true" className="absolute inset-x-0 top-0 grid grid-cols-3 h-[2px]">
@@ -134,24 +133,7 @@ export function HomePageClient() {
         </div>
 
         <div className="bd-container">
-          <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-7">
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-[#000080] mb-2">
-              Bharat Digital · National Gateway
-            </p>
-            <h2
-              id="search-heading"
-              className="text-2xl sm:text-3xl lg:text-[34px] font-semibold tracking-tight text-[#1D1D1F] leading-tight"
-            >
-              {t.search.title}
-            </h2>
-          </div>
-
-          <UniversalSearchBar />
-
-          <div
-            aria-label="India at a Glance"
-            className="mt-10 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5"
-          >
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {AT_A_GLANCE.map((item) => (
               <div
                 key={item.label}

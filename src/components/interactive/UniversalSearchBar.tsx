@@ -13,7 +13,14 @@ import {
 } from "@/data/search-index";
 import { Badge } from "@/components/ui/badge";
 
-export function UniversalSearchBar({ compact = false }: { compact?: boolean }) {
+export function UniversalSearchBar({
+  compact = false,
+  variant = "light",
+}: {
+  compact?: boolean;
+  variant?: "light" | "hero";
+}) {
+  const isHero = variant === "hero";
   const { t } = usePortal();
   const router = useRouter();
   const [query, setQuery] = useState("");
@@ -34,9 +41,28 @@ export function UniversalSearchBar({ compact = false }: { compact?: boolean }) {
   };
 
   return (
-    <div className={compact ? "w-full" : "w-full max-w-4xl mx-auto"}>
-      <form onSubmit={handleSubmit} role="search" aria-label={t.search.title}>
-        <div className="relative flex items-center gap-2 rounded-full border border-[#D2D2D7] bg-white p-1.5 pl-4 shadow-[0_4px_20px_-8px_rgba(0,0,0,0.08)] focus-within:border-[#0071E3] focus-within:ring-4 focus-within:ring-[#0071E3]/10 transition-all">
+    <div
+      className={
+        isHero
+          ? "w-full max-w-3xl mx-auto text-left"
+          : compact
+            ? "w-full"
+            : "w-full max-w-4xl mx-auto"
+      }
+    >
+      <form
+        onSubmit={handleSubmit}
+        role="search"
+        aria-label={t.search.title}
+        className="relative w-full"
+      >
+        <div
+          className={`relative flex items-center gap-1.5 sm:gap-2 rounded-full border p-1.5 pl-3.5 sm:pl-4 transition-all ${
+            isHero
+              ? "border-white/25 bg-white/95 backdrop-blur-md shadow-[0_12px_36px_-8px_rgba(0,0,0,0.45)] focus-within:border-[#0071E3] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#0071E3]/25"
+              : "border-[#D2D2D7] bg-white shadow-[0_4px_20px_-8px_rgba(0,0,0,0.08)] focus-within:border-[#0071E3] focus-within:ring-4 focus-within:ring-[#0071E3]/10"
+          }`}
+        >
           <Search
             className="h-4 w-4 sm:h-5 sm:w-5 text-[#86868B] shrink-0 pointer-events-none"
             aria-hidden="true"
@@ -49,7 +75,7 @@ export function UniversalSearchBar({ compact = false }: { compact?: boolean }) {
             onBlur={() => setTimeout(() => setFocused(false), 180)}
             placeholder={t.search.placeholder}
             aria-label={t.search.placeholder}
-            className="w-full min-w-0 h-10 sm:h-11 px-1.5 text-[15px] sm:text-base text-[#1D1D1F] placeholder:text-[#86868B] bg-transparent focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+            className="w-full min-w-0 h-9 sm:h-11 px-1 text-[13.5px] sm:text-base text-[#1D1D1F] placeholder:text-[#86868B] bg-transparent focus:outline-none [&::-webkit-search-cancel-button]:hidden"
           />
           {query.length > 0 && (
             <button
@@ -64,7 +90,7 @@ export function UniversalSearchBar({ compact = false }: { compact?: boolean }) {
           <button
             type="submit"
             aria-label={t.search.button}
-            className="h-10 w-10 sm:w-auto sm:h-11 sm:px-6 rounded-full bg-[#0071E3] hover:bg-[#0066CC] active:scale-[0.98] text-white text-sm font-medium transition-all shrink-0 inline-flex items-center justify-center gap-1.5"
+            className="h-9 w-9 sm:w-auto sm:h-11 sm:px-6 rounded-full bg-[#0071E3] hover:bg-[#0066CC] active:scale-[0.98] text-white text-sm font-medium transition-all shrink-0 inline-flex items-center justify-center gap-1.5"
           >
             <Search className="h-4 w-4 sm:hidden" aria-hidden="true" />
             <span className="hidden sm:inline">{t.search.button}</span>
@@ -76,7 +102,9 @@ export function UniversalSearchBar({ compact = false }: { compact?: boolean }) {
           <div
             role="region"
             aria-label="Search suggestions"
-            className="mt-2 rounded-xl border border-[#E5E7EB] bg-white shadow-lg overflow-hidden divide-y divide-[#E5E7EB]"
+            className={`${
+              isHero ? "absolute left-0 right-0 top-full z-30" : ""
+            } mt-2 rounded-xl border border-[#E5E7EB] bg-white shadow-xl overflow-hidden divide-y divide-[#E5E7EB]`}
           >
             {suggestions.length === 0 ? (
               <div className="p-4 text-sm text-[#667085]">{t.search.noResults}</div>
@@ -117,9 +145,9 @@ export function UniversalSearchBar({ compact = false }: { compact?: boolean }) {
         )}
       </form>
 
-      {/* Category Filter Pills — Edge-to-edge Horizontal Scroll on Mobile, Centered on Desktop */}
+      {/* Category Filter Pills — Centered & Wrapped on All Devices */}
       <div
-        className="mt-4 flex items-center sm:justify-center gap-2 overflow-x-auto pb-1 -mx-5 px-5 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="mt-3 flex items-center justify-center flex-wrap gap-1.5 sm:gap-2"
         role="group"
         aria-label="Search categories"
       >
@@ -129,10 +157,14 @@ export function UniversalSearchBar({ compact = false }: { compact?: boolean }) {
             type="button"
             onClick={() => setCategory(cat)}
             aria-pressed={category === cat}
-            className={`px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0 transition-all ${
-              category === cat
-                ? "bg-[#000080] text-white border-[#000080] shadow-xs"
-                : "bg-white text-[#1D1D1F]/75 border-[#E5E7EB] hover:border-[#000080]/40 hover:text-[#1D1D1F]"
+            className={`px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-medium border whitespace-nowrap shrink-0 transition-all ${
+              isHero
+                ? category === cat
+                  ? "bg-white text-[#1D1D1F] border-white shadow-xs font-semibold"
+                  : "bg-white/10 backdrop-blur-md text-white/90 border-white/20 hover:bg-white/20 hover:border-white/40"
+                : category === cat
+                  ? "bg-[#000080] text-white border-[#000080] shadow-xs"
+                  : "bg-white text-[#1D1D1F]/75 border-[#E5E7EB] hover:border-[#000080]/40 hover:text-[#1D1D1F]"
             }`}
           >
             {cat}
@@ -142,8 +174,16 @@ export function UniversalSearchBar({ compact = false }: { compact?: boolean }) {
 
       {/* Popular Searches */}
       {!compact && (
-        <div className="mt-3.5 flex items-center sm:justify-center gap-2 overflow-x-auto pb-1 -mx-5 px-5 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible sm:pb-0 text-xs text-[#86868B] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <span className="font-medium shrink-0 text-[#6E6E73]">
+        <div
+          className={`mt-2.5 sm:mt-3 flex items-center justify-center flex-wrap gap-1.5 sm:gap-2 text-[11px] sm:text-xs ${
+            isHero ? "text-white/75" : "text-[#86868B]"
+          }`}
+        >
+          <span
+            className={`w-full text-center sm:w-auto font-medium shrink-0 ${
+              isHero ? "text-white/80" : "text-[#6E6E73]"
+            }`}
+          >
             {t.search.popularLabel}
           </span>
           {POPULAR_SEARCHES.map((term) => (
@@ -154,7 +194,11 @@ export function UniversalSearchBar({ compact = false }: { compact?: boolean }) {
                 setQuery(term);
                 router.push(`/search?q=${encodeURIComponent(term)}`);
               }}
-              className="rounded-full border border-[#E5E7EB] bg-white px-3 py-1 text-[#0066CC] hover:border-[#0071E3] hover:bg-[#F5F9FF] transition-colors font-medium whitespace-nowrap shrink-0"
+              className={`rounded-full border px-2.5 sm:px-3 py-1 transition-colors font-medium whitespace-nowrap shrink-0 ${
+                isHero
+                  ? "border-white/20 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:border-white/40"
+                  : "border-[#E5E7EB] bg-white text-[#0066CC] hover:border-[#0071E3] hover:bg-[#F5F9FF]"
+              }`}
             >
               {term}
             </button>
