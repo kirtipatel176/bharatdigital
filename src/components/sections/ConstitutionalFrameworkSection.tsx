@@ -398,10 +398,29 @@ export function ConstitutionalFrameworkSection() {
       aria-labelledby="government-heading"
       className="relative bg-white border-b border-[#E5E7EB] overflow-hidden pb-16 lg:pb-20"
     >
-      {/* Top Hero Split Banner */}
+      {/* Top Hero Split Banner — Image Left, Editorial Copy Right (alternating with Discover India) */}
       <div className="relative grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[340px] lg:min-h-[380px]">
-        {/* Left Editorial Introduction */}
-        <div className="lg:col-span-5 relative z-10 flex items-center py-12 lg:py-16 px-5 sm:px-8 lg:pl-[max(4rem,calc((100vw-1440px)/2+4rem))] lg:pr-6">
+        {/* Left Parliament Photo on Desktop with Soft Right White Blend */}
+        <div className="lg:col-span-7 order-2 lg:order-1 relative min-h-[240px] lg:min-h-full bg-[#F5F5F7]">
+          <Image
+            src="/images/government-parliament.jpg"
+            alt="Architectural view of the Indian Parliament (Sansad Bhavan) in New Delhi"
+            fill
+            sizes="(max-width: 1024px) 100vw, 58vw"
+            className="object-cover object-center"
+          />
+          <div
+            className="hidden lg:block pointer-events-none absolute inset-y-0 right-0 w-44 bg-gradient-to-l from-white via-white/80 to-transparent"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white to-transparent"
+            aria-hidden="true"
+          />
+        </div>
+
+        {/* Right Editorial Introduction on Desktop */}
+        <div className="lg:col-span-5 order-1 lg:order-2 relative z-10 flex items-center py-12 lg:py-16 px-5 sm:px-8 lg:pl-6 lg:pr-[max(4rem,calc((100vw-1440px)/2+4rem))]">
           <div className="max-w-lg">
             <div
               className="flex items-center w-16 h-[3px] rounded-full overflow-hidden mb-3.5"
@@ -439,25 +458,6 @@ export function ConstitutionalFrameworkSection() {
               </Link>
             </div>
           </div>
-        </div>
-
-        {/* Right Parliament Photo with Soft Left White Blend */}
-        <div className="lg:col-span-7 relative min-h-[240px] lg:min-h-full bg-[#F5F5F7]">
-          <Image
-            src="/images/government-parliament.jpg"
-            alt="Architectural view of the Indian Parliament (Sansad Bhavan) in New Delhi"
-            fill
-            sizes="(max-width: 1024px) 100vw, 58vw"
-            className="object-cover object-center"
-          />
-          <div
-            className="hidden lg:block pointer-events-none absolute inset-y-0 left-0 w-44 bg-gradient-to-r from-white via-white/80 to-transparent"
-            aria-hidden="true"
-          />
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white to-transparent"
-            aria-hidden="true"
-          />
         </div>
       </div>
 

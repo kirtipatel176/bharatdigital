@@ -19,7 +19,9 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { QuickAccessSection } from "@/components/sections/QuickAccessSection";
 import { DiscoverIndiaSection } from "@/components/sections/DiscoverIndiaSection";
 import { ConstitutionalFrameworkSection } from "@/components/sections/ConstitutionalFrameworkSection";
+import { ConnectedWorldSection } from "@/components/sections/ConnectedWorldSection";
 import { LatestNewsSection } from "@/components/sections/LatestNewsSection";
+import { IndiaInNumbersSection } from "@/components/sections/IndiaInNumbersSection";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { UniversalSearchBar } from "@/components/interactive/UniversalSearchBar";
 import { InteractiveIndiaMap } from "@/components/interactive/InteractiveIndiaMap";
@@ -28,11 +30,9 @@ import {
   InformationCard,
   StatisticBlock,
 } from "@/components/ui/editorial-cards";
-import { NATIONAL_INDICATORS } from "@/data/indicators";
 import {
   CULTURE_CATEGORIES,
   DEVELOPMENT_PILLARS,
-  GLOBAL_ENGAGEMENTS,
   SCIENCE_PILLARS,
 } from "@/data/culture-and-global";
 
@@ -42,24 +42,28 @@ const AT_A_GLANCE = [
     label: "States in the Union",
     source: "Constitution of India (First Schedule)",
     period: "Current",
+    accent: "#FF9933",
   },
   {
     value: "8",
     label: "Union Territories",
     source: "Ministry of Home Affairs",
     period: "Current",
+    accent: "#000080",
   },
   {
     value: "22",
     label: "Scheduled Languages",
     source: "Eighth Schedule, Constitution of India",
     period: "Current",
+    accent: "#138808",
   },
   {
     value: "1950",
     label: "Constitutional Republic (26 Jan)",
     source: "Constitution of India",
     period: "In force since 1950",
+    accent: "#0071E3",
   },
 ];
 
@@ -120,31 +124,54 @@ export function HomePageClient() {
       {/* SECTION 2 — Universal Search & India at a Glance */}
       <section
         aria-labelledby="search-heading"
-        className="py-16 bg-[#F5F5F7] border-b border-[#E5E7EB]"
+        className="relative py-12 sm:py-16 bg-[#F5F5F7] border-b border-[#E5E7EB]"
       >
+        {/* Subtle India Tricolor Precision Hairline */}
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 grid grid-cols-3 h-[2px]">
+          <div className="bg-[#FF9933]" />
+          <div className="bg-[#E5E7EB]" />
+          <div className="bg-[#138808]" />
+        </div>
+
         <div className="bd-container">
-          <div className="text-center max-w-2xl mx-auto mb-6">
+          <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-7">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-[#000080] mb-2">
+              Bharat Digital · National Gateway
+            </p>
             <h2
               id="search-heading"
-              className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1D1D1F]"
+              className="text-2xl sm:text-3xl lg:text-[34px] font-semibold tracking-tight text-[#1D1D1F] leading-tight"
             >
               {t.search.title}
             </h2>
           </div>
+
           <UniversalSearchBar />
 
           <div
             aria-label="India at a Glance"
-            className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
+            className="mt-10 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5"
           >
             {AT_A_GLANCE.map((item) => (
-              <StatisticBlock
+              <div
                 key={item.label}
-                value={item.value}
-                label={item.label}
-                source={item.source}
-                period={item.period}
-              />
+                className="relative rounded-2xl border border-[#E5E7EB] bg-white p-4 sm:p-6 overflow-hidden transition-colors hover:border-[#D2D2D7]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="block h-[3px] w-8 rounded-full mb-3 sm:mb-4"
+                  style={{ backgroundColor: item.accent }}
+                />
+                <p className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-[#1D1D1F] tabular-nums leading-none">
+                  {item.value}
+                </p>
+                <p className="mt-2 text-xs sm:text-sm font-medium text-[#1D1D1F] leading-snug">
+                  {item.label}
+                </p>
+                <p className="mt-1 text-[11px] text-[#86868B] leading-snug">
+                  {item.source} · {item.period}
+                </p>
+              </div>
             ))}
           </div>
         </div>
@@ -526,92 +553,13 @@ export function HomePageClient() {
       </section>
 
       {/* SECTION 13 — India and the World */}
-      <section
-        aria-labelledby="global-heading"
-        className="bd-section bg-white border-b border-[#E5E7EB]"
-      >
-        <div className="bd-container">
-          <SectionHeader
-            eyebrow="Diplomacy & Cooperation"
-            title="India in a Connected World."
-            description="India's foreign policy advances multilateral dialogue, climate leadership, development partnerships, and global trade."
-            actionLabel="Explore India & The World"
-            actionHref="/world"
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {GLOBAL_ENGAGEMENTS.map((item) => (
-              <InformationCard
-                key={item.id}
-                title={item.title}
-                description={item.detail}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+      <ConnectedWorldSection />
 
       {/* SECTION 13 — Latest News & Official Announcements */}
       <LatestNewsSection />
 
-      {/* SECTION 14 — National Data & Achievements */}
-      <section aria-labelledby="data-heading" className="bd-section bg-[#F5F5F7]">
-        <div className="bd-container">
-          <SectionHeader
-            eyebrow="Source-Attributed Indicators"
-            title={t.sections.data}
-            description="Every national statistic displays its verified value, unit, authoritative source, reference period, and last updated date."
-            actionLabel="Explore Data Dashboard"
-            actionHref="/development#indicators"
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {NATIONAL_INDICATORS.map((ind) => (
-              <div
-                key={ind.id}
-                className="rounded-xl border border-[#E5E7EB] bg-white p-5 flex flex-col justify-between"
-              >
-                <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0071E3]">
-                    {ind.category}
-                  </span>
-                  <h3 className="text-sm font-medium text-[#1D1D1F] mt-1">
-                    {ind.title}
-                  </h3>
-                  <p className="text-3xl font-semibold tracking-tight text-[#1D1D1F] mt-3">
-                    {ind.value}
-                  </p>
-                  <p className="text-xs font-medium text-[#86868B] mt-0.5">
-                    {ind.unit}
-                  </p>
-                </div>
-
-                <div className="mt-5 pt-3 border-t border-[#E5E7EB] text-[11px] text-[#86868B] space-y-1">
-                  <p className="truncate" title={ind.source}>
-                    <span className="font-medium text-[#1D1D1F]">Source:</span>{" "}
-                    <a
-                      href={ind.sourceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#0066CC] hover:underline"
-                    >
-                      {ind.source}
-                    </a>
-                  </p>
-                  <p>
-                    <span className="font-medium text-[#1D1D1F]">Period:</span>{" "}
-                    {ind.referencePeriod}
-                  </p>
-                  <p>
-                    <span className="font-medium text-[#1D1D1F]">Updated:</span>{" "}
-                    {ind.lastUpdated}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* SECTION 14 — India in Numbers (National Data & Achievements) */}
+      <IndiaInNumbersSection />
     </>
   );
 }

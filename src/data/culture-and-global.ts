@@ -89,25 +89,55 @@ export const SCIENCE_PILLARS = [
   },
 ];
 
-export const GLOBAL_ENGAGEMENTS = [
+export interface GlobalEngagement {
+  id: string;
+  title: string;
+  eyebrow: string;
+  stat: string;
+  statLabel: string;
+  detail: string;
+  highlights: string[];
+}
+
+export const GLOBAL_ENGAGEMENTS: GlobalEngagement[] = [
   {
     id: "multilateral",
     title: "Multilateral Leadership",
-    detail: "Active founding and leadership roles across the United Nations, G20, BRICS, Quad, Shanghai Cooperation Organisation, and the Voice of the Global South.",
+    eyebrow: "Global Governance",
+    stat: "6+",
+    statLabel: "Major Multilateral Forums",
+    detail:
+      "Active founding and leadership roles across the United Nations, G20, BRICS, Quad, Shanghai Cooperation Organisation, and the Voice of the Global South.",
+    highlights: ["United Nations", "G20", "BRICS", "Quad", "Global South"],
   },
   {
     id: "climate-isa",
     title: "International Solar Alliance & CDRI",
-    detail: "Co-founded the International Solar Alliance (ISA) and Coalition for Disaster Resilient Infrastructure (CDRI), headquartered in India.",
+    eyebrow: "Climate & Resilience",
+    stat: "120+",
+    statLabel: "Partner & Signatory Nations",
+    detail:
+      "Co-founded the International Solar Alliance (ISA) and Coalition for Disaster Resilient Infrastructure (CDRI), headquartered in India.",
+    highlights: ["ISA Headquarters", "CDRI", "Clean Energy", "Resilient Infra"],
   },
   {
     id: "diplomacy-trade",
     title: "Diplomatic Missions & Global Trade",
-    detail: "Over 190 diplomatic missions and posts worldwide, expanding Comprehensive Economic Partnership Agreements and digital trade corridors.",
+    eyebrow: "Economic Corridors",
+    stat: "190+",
+    statLabel: "Diplomatic Missions Worldwide",
+    detail:
+      "Over 190 diplomatic missions and posts worldwide, expanding Comprehensive Economic Partnership Agreements and digital trade corridors.",
+    highlights: ["Embassies & Posts", "CEPA & FTAs", "Digital Trade", "DPI Diplomacy"],
   },
   {
     id: "diaspora",
     title: "Global Indian Diaspora",
-    detail: "More than 35 million Persons of Indian Origin and Non-Resident Indians contributing across science, enterprise, and cultural exchange globally.",
+    eyebrow: "People-to-People",
+    stat: "35M+",
+    statLabel: "NRIs & PIOs Globally",
+    detail:
+      "More than 35 million Persons of Indian Origin and Non-Resident Indians contributing across science, enterprise, and cultural exchange globally.",
+    highlights: ["Science & Tech", "Global Enterprise", "Cultural Exchange", "Pravasi Bharatiya"],
   },
 ];

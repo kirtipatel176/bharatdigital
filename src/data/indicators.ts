@@ -138,3 +138,124 @@ export const SECTOR_GVA_SERIES = [
   { sector: "Industry & Manufacturing", share: 27.6 },
   { sector: "Agriculture & Allied", share: 17.7 },
 ];
+
+export type IndiaInNumbersCategory =
+  | "Economy"
+  | "Population"
+  | "Infrastructure"
+  | "Education"
+  | "Healthcare"
+  | "Energy"
+  | "Digital India";
+
+export interface IndiaInNumbersCard {
+  id: string;
+  badgeLabel: string;
+  filterCategory: IndiaInNumbersCategory;
+  accentColor: "saffron" | "blue" | "green";
+  title: string;
+  value: string;
+  subtitle: string;
+  source: string;
+  sourceUrl: string;
+  updated: string;
+}
+
+export const INDIA_IN_NUMBERS_CARDS: IndiaInNumbersCard[] = [
+  {
+    id: "num-gdp-growth",
+    badgeLabel: "ECONOMY",
+    filterCategory: "Economy",
+    accentColor: "saffron",
+    title: "Real GDP Growth Rate",
+    value: "8.2%",
+    subtitle: "in 2024–25 (Annual)",
+    source: "Ministry of Statistics & Programme Implementation",
+    sourceUrl: "https://www.mospi.gov.in",
+    updated: "30 May 2025",
+  },
+  {
+    id: "num-population",
+    badgeLabel: "POPULATION",
+    filterCategory: "Population",
+    accentColor: "blue",
+    title: "Estimated Population",
+    value: "1.46 Billion",
+    subtitle: "as per 2024 Projections",
+    source: "Office of the Registrar General & Census Commissioner",
+    sourceUrl: "https://censusindia.gov.in",
+    updated: "01 Mar 2024",
+  },
+  {
+    id: "num-power-capacity",
+    badgeLabel: "ENERGY",
+    filterCategory: "Energy",
+    accentColor: "green",
+    title: "Installed Power Capacity",
+    value: "200+ GW",
+    subtitle: "Non-Fossil Fuel Capacity",
+    source: "Ministry of New and Renewable Energy",
+    sourceUrl: "https://mnre.gov.in",
+    updated: "31 Oct 2024",
+  },
+  {
+    id: "num-upi",
+    badgeLabel: "DIGITAL",
+    filterCategory: "Digital India",
+    accentColor: "blue",
+    title: "UPI Monthly Transactions",
+    value: "16.58 Billion",
+    subtitle: "in October 2024",
+    source: "National Payments Corporation of India",
+    sourceUrl: "https://www.npci.org.in",
+    updated: "01 Nov 2024",
+  },
+  {
+    id: "num-highway",
+    badgeLabel: "INFRASTRUCTURE",
+    filterCategory: "Infrastructure",
+    accentColor: "green",
+    title: "National Highway Length",
+    value: "1,46,145 km",
+    subtitle: "as of 2024",
+    source: "Ministry of Road Transport & Highways",
+    sourceUrl: "https://morth.nic.in",
+    updated: "30 Sep 2024",
+  },
+  {
+    id: "num-literacy",
+    badgeLabel: "EDUCATION",
+    filterCategory: "Education",
+    accentColor: "blue",
+    title: "Literacy Rate (Age 7+)",
+    value: "77.7%",
+    subtitle: "as per 2011 Census",
+    source: "Office of the Registrar General & Census Commissioner",
+    sourceUrl: "https://censusindia.gov.in",
+    updated: "09 Mar 2011",
+  },
+  {
+    id: "num-imr",
+    badgeLabel: "HEALTHCARE",
+    filterCategory: "Healthcare",
+    accentColor: "saffron",
+    title: "Infant Mortality Rate (IMR)",
+    value: "28",
+    subtitle: "per 1,000 live births",
+    source: "Sample Registration System (SRS), RGI",
+    sourceUrl: "https://censusindia.gov.in",
+    updated: "2021",
+  },
+  {
+    id: "num-rail",
+    badgeLabel: "INFRASTRUCTURE",
+    filterCategory: "Infrastructure",
+    accentColor: "green",
+    title: "Broad Gauge Rail Electrification",
+    value: "96.5%",
+    subtitle: "of Broad Gauge Network",
+    source: "Ministry of Railways",
+    sourceUrl: "https://indianrailways.gov.in",
+    updated: "30 Jun 2024",
+  },
+];

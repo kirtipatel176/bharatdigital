@@ -320,9 +320,9 @@ export function MainHeader() {
                 setSearchOpen(false);
                 setActiveMenuKey(null);
               }}
-              className="lg:hidden inline-flex items-center justify-center h-10 w-10 -mr-2 rounded-lg hover:bg-[#F5F5F7] transition-colors"
+              className="lg:hidden inline-flex items-center justify-center h-10 w-10 rounded-lg hover:bg-[#F5F5F7] transition-colors"
             >
-              <span className="relative w-5 h-3.5 flex flex-col justify-between" aria-hidden="true">
+              <span className="relative w-5 h-3.5 flex flex-col justify-between items-center" aria-hidden="true">
                 <span
                   className={cn(
                     "block h-[2.5px] w-full rounded-full bg-[#FF9933] transition-all duration-200 origin-center",
@@ -331,10 +331,12 @@ export function MainHeader() {
                 />
                 <span
                   className={cn(
-                    "block h-[2.5px] w-full rounded-full bg-[#000080] transition-all duration-200",
+                    "relative flex items-center justify-center h-[2.5px] w-full rounded-full bg-[#E5E7EB] ring-1 ring-[#D1D5DB]/80 transition-all duration-200",
                     mobileOpen && "opacity-0 scale-x-0"
                   )}
-                />
+                >
+                  <span className="h-[5px] w-[5px] rounded-full border-[1.25px] border-[#000080] bg-white" />
+                </span>
                 <span
                   className={cn(
                     "block h-[2.5px] w-full rounded-full bg-[#138808] transition-all duration-200 origin-center",

@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, ExternalLink, Search } from "lucide-react";
+import { ArrowRight, ExternalLink, Search, X } from "lucide-react";
 import { usePortal } from "@/lib/context/portal-context";
 import {
   POPULAR_SEARCHES,
@@ -36,9 +36,9 @@ export function UniversalSearchBar({ compact = false }: { compact?: boolean }) {
   return (
     <div className={compact ? "w-full" : "w-full max-w-4xl mx-auto"}>
       <form onSubmit={handleSubmit} role="search" aria-label={t.search.title}>
-        <div className="relative flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white p-1.5 pl-4 shadow-xs focus-within:border-[#0071E3] focus-within:ring-2 focus-within:ring-[#0071E3]/15 transition-all">
+        <div className="relative flex items-center gap-2 rounded-full border border-[#D2D2D7] bg-white p-1.5 pl-4 shadow-[0_4px_20px_-8px_rgba(0,0,0,0.08)] focus-within:border-[#0071E3] focus-within:ring-4 focus-within:ring-[#0071E3]/10 transition-all">
           <Search
-            className="h-4 w-4 text-[#86868B] shrink-0 pointer-events-none"
+            className="h-4 w-4 sm:h-5 sm:w-5 text-[#86868B] shrink-0 pointer-events-none"
             aria-hidden="true"
           />
           <input
@@ -49,12 +49,22 @@ export function UniversalSearchBar({ compact = false }: { compact?: boolean }) {
             onBlur={() => setTimeout(() => setFocused(false), 180)}
             placeholder={t.search.placeholder}
             aria-label={t.search.placeholder}
-            className="w-full min-w-0 h-10 px-2 text-sm sm:text-base text-[#1D1D1F] placeholder:text-[#86868B] bg-transparent focus:outline-none"
+            className="w-full min-w-0 h-10 sm:h-11 px-1.5 text-[15px] sm:text-base text-[#1D1D1F] placeholder:text-[#86868B] bg-transparent focus:outline-none [&::-webkit-search-cancel-button]:hidden"
           />
+          {query.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              aria-label="Clear search"
+              className="h-8 w-8 rounded-full flex items-center justify-center text-[#86868B] hover:text-[#1D1D1F] hover:bg-[#F5F5F7] transition-colors shrink-0"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          )}
           <button
             type="submit"
             aria-label={t.search.button}
-            className="h-10 px-4 sm:px-6 rounded-full bg-[#0071E3] hover:bg-[#0066CC] text-white text-sm font-medium transition-colors shrink-0 inline-flex items-center justify-center gap-1.5"
+            className="h-10 w-10 sm:w-auto sm:h-11 sm:px-6 rounded-full bg-[#0071E3] hover:bg-[#0066CC] active:scale-[0.98] text-white text-sm font-medium transition-all shrink-0 inline-flex items-center justify-center gap-1.5"
           >
             <Search className="h-4 w-4 sm:hidden" aria-hidden="true" />
             <span className="hidden sm:inline">{t.search.button}</span>
@@ -107,9 +117,9 @@ export function UniversalSearchBar({ compact = false }: { compact?: boolean }) {
         )}
       </form>
 
-      {/* Category Filter Pills — Single-Row Horizontal Scroll on Mobile */}
+      {/* Category Filter Pills — Edge-to-edge Horizontal Scroll on Mobile, Centered on Desktop */}
       <div
-        className="mt-4 flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
+        className="mt-4 flex items-center sm:justify-center gap-2 overflow-x-auto pb-1 -mx-5 px-5 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         role="group"
         aria-label="Search categories"
       >
@@ -119,10 +129,10 @@ export function UniversalSearchBar({ compact = false }: { compact?: boolean }) {
             type="button"
             onClick={() => setCategory(cat)}
             aria-pressed={category === cat}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0 transition-colors ${
+            className={`px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0 transition-all ${
               category === cat
-                ? "bg-[#1D1D1F] text-white border-[#1D1D1F]"
-                : "bg-white text-[#6E6E73] border-[#E5E7EB] hover:border-[#0066CC] hover:text-[#1D1D1F]"
+                ? "bg-[#000080] text-white border-[#000080] shadow-xs"
+                : "bg-white text-[#1D1D1F]/75 border-[#E5E7EB] hover:border-[#000080]/40 hover:text-[#1D1D1F]"
             }`}
           >
             {cat}
@@ -132,8 +142,10 @@ export function UniversalSearchBar({ compact = false }: { compact?: boolean }) {
 
       {/* Popular Searches */}
       {!compact && (
-        <div className="mt-4 flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0 text-xs text-[#86868B]">
-          <span className="font-medium shrink-0">{t.search.popularLabel}</span>
+        <div className="mt-3.5 flex items-center sm:justify-center gap-2 overflow-x-auto pb-1 -mx-5 px-5 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible sm:pb-0 text-xs text-[#86868B] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <span className="font-medium shrink-0 text-[#6E6E73]">
+            {t.search.popularLabel}
+          </span>
           {POPULAR_SEARCHES.map((term) => (
             <button
               key={term}
@@ -142,7 +154,7 @@ export function UniversalSearchBar({ compact = false }: { compact?: boolean }) {
                 setQuery(term);
                 router.push(`/search?q=${encodeURIComponent(term)}`);
               }}
-              className="rounded-full bg-[#F5F5F7] px-3 py-1 text-[#0066CC] hover:bg-[#E5E7EB]/70 transition-colors font-medium whitespace-nowrap shrink-0"
+              className="rounded-full border border-[#E5E7EB] bg-white px-3 py-1 text-[#0066CC] hover:border-[#0071E3] hover:bg-[#F5F9FF] transition-colors font-medium whitespace-nowrap shrink-0"
             >
               {term}
             </button>
